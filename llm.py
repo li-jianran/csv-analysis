@@ -25,7 +25,7 @@ SYSTEM = {
 
 USER = {
     "en": ("Here is the statistical summary:\n\n{summary}", "\n\nI especially want to know: {q}"),
-    "zh": ("统计摘要如下（英文原文，请用中文回答）：\n\n{summary}", "\n\n我特别想知道：{q}"),
+    "zh": ("统计摘要如下（英文原文，请用中文回答）：\n\n{summary}", "\n\n我想知道：{q}"),
 }
 
 
@@ -39,7 +39,7 @@ def explain(summary: str, question: str = "", lang: str = "en") -> str:
         user += extra.format(q=question.strip())
     resp = client.messages.create(
         model=MODEL,
-        max_tokens=1500,
+        max_tokens=5000,
         system=SYSTEM[lang],
         messages=[{"role": "user", "content": user}],
     )
